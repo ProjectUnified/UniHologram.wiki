@@ -34,6 +34,16 @@ It's _recommended_ to **relocate** the package when shading to your plugin
 </plugin>
 ```
 
+# Soft-Depend
+
+Make sure to add these lines to your **plugin.yml**
+
+```yaml
+softdepend:
+  - DecentHolograms
+  - HolographicDisplays
+```
+
 # Basic Usage
 
 ```java
