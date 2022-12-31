@@ -1,0 +1,60 @@
+# Add as a dependency
+
+```xml
+<dependency>
+    <groupId>me.hsgamer</groupId>
+    <artifactId>uni-hologram-spigot-bundle</artifactId>
+    <version>VERSION</version>
+</dependency>
+```
+
+It's _recommended_ to **relocate** the package when shading to your plugin
+
+```xml
+<plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-shade-plugin</artifactId>
+    <version>3.2.4</version>
+    <configuration>
+        <relocations>
+            <relocation>
+                <pattern>me.hsgamer.unihologram</pattern>
+                <shadedPattern>YOUR_PACKAGE.unihologram</shadedPattern>
+            </relocation>
+        </relocations>
+    </configuration>
+    <executions>
+        <execution>
+            <phase>package</phase>
+            <goals>
+                <goal>shade</goal>
+            </goals>
+        </execution>
+    </executions>
+</plugin>
+```
+
+# Basic Usage
+
+```java
+// Create a hologram provider
+SpigotHologramProvider provider = new SpigotHologramProvider();
+
+// Create & Initialize the hologram
+Hologram<Location> hologram = provider.createHologram("test", location);
+hologram.init(); // Important
+
+// Hologram methods
+hologram.addLine(new TextHologramLine("This is a fancy line"));
+hologram.setLine(new TextHologramLine("This is another line"));
+hologram.insertLine(0, new ItemHologramLine(new ItemStack(Material.STONE)));
+hologram.removeLine(1);
+hologram.setLines(Arrays.asList(
+  new ItemHologramLine(new ItemStack(Material.STONE)),
+  new TextHologramLine("&f&lThis is a mysterious stone"),
+  new TextHologramLine("&c&lYou cannot touch it")
+));
+
+// Clear/Delete the hologram
+hologram.clear();
+```
