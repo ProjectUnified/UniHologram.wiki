@@ -65,6 +65,16 @@ hologram.setLines(Arrays.asList(
   new TextHologramLine("&c&lYou cannot touch it")
 ));
 
+// Visibility methods
+if (hologram instanceof PlayerVisibility) {
+  PlayerVisibility visibility = (PlayerVisibility) hologram;
+  visibility.hideAll();
+  visibility.showAll();
+  visibility.hideTo(player);
+  visibility.showTo(player);
+  if (visibility.isVisible(player)) System.out.println("He can see the hologram");
+}
+
 // Clear/Delete the hologram
 hologram.clear();
 ```
