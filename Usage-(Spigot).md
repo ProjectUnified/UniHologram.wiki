@@ -1,5 +1,7 @@
 # Add as a dependency
 
+## Shade
+
 ```xml
 <dependency>
     <groupId>me.hsgamer</groupId>
@@ -34,14 +36,29 @@ It's _recommended_ to **relocate** the package when shading to your plugin
 </plugin>
 ```
 
-# Soft-Depend
-
 Make sure to add these lines to your **plugin.yml**
 
 ```yaml
 softdepend:
   - DecentHolograms
   - HolographicDisplays
+```
+
+## Plugin
+
+```xml
+<dependency>
+    <groupId>me.hsgamer</groupId>
+    <artifactId>uni-hologram-spigot-bundle</artifactId>
+    <version>VERSION</version>
+</dependency>
+```
+
+Make sure to add these lines to your **plugin.yml**
+
+```yaml
+depend:
+  - UniHologram
 ```
 
 # Basic Usage
