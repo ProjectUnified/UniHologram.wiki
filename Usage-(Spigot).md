@@ -66,7 +66,14 @@ depend:
 ```java
 // Create a hologram provider
 SpigotHologramProvider provider = new SpigotHologramProvider();
+```
 
+```java
+// Get the provider from the UniHologram plugin
+SpigotHologramProvider provider = JavaPlugin.getPlugin(UniHologramPlugin.class).getProvider();
+```
+
+```java
 // Create & Initialize the hologram
 Hologram<Location> hologram = provider.createHologram("test", location);
 hologram.init(); // Important
