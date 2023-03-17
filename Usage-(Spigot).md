@@ -49,8 +49,9 @@ softdepend:
 ```xml
 <dependency>
     <groupId>me.hsgamer</groupId>
-    <artifactId>uni-hologram-spigot-bundle</artifactId>
+    <artifactId>uni-hologram-spigot-plugin</artifactId>
     <version>VERSION</version>
+    <scope>provided</scope>
 </dependency>
 ```
 
