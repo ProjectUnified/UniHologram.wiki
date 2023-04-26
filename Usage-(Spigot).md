@@ -42,6 +42,7 @@ Make sure to add these lines to your **plugin.yml**
 softdepend:
   - DecentHolograms
   - HolographicDisplays
+  - CMI
 ```
 
 ## Plugin
