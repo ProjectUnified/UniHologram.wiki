@@ -5,7 +5,39 @@
 ```xml
 <dependency>
     <groupId>me.hsgamer</groupId>
-    <artifactId>uni-hologram-spigot-bundle</artifactId>
+    <artifactId>uni-hologram-spigot-common</artifactId>
+    <version>VERSION</version>
+</dependency>
+```
+
+Add dependencies for default hologram providers
+
+```xml
+<!-- Holographic Displays -->
+<dependency>
+    <groupId>me.hsgamer</groupId>
+    <artifactId>uni-hologram-spigot-holographicdisplays</artifactId>
+    <version>VERSION</version>
+</dependency>
+
+<!-- DecentHolograms -->
+<dependency>
+    <groupId>me.hsgamer</groupId>
+    <artifactId>uni-hologram-spigot-decentholograms</artifactId>
+    <version>VERSION</version>
+</dependency>
+
+<!-- CMI -->
+<dependency>
+    <groupId>me.hsgamer</groupId>
+    <artifactId>uni-hologram-spigot-cmi</artifactId>
+    <version>VERSION</version>
+</dependency>
+
+<!-- Vanilla -->
+<dependency>
+    <groupId>me.hsgamer</groupId>
+    <artifactId>uni-hologram-spigot-vanilla</artifactId>
     <version>VERSION</version>
 </dependency>
 ```
