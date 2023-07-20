@@ -5,7 +5,7 @@
 ```xml
 <dependency>
     <groupId>me.hsgamer</groupId>
-    <artifactId>uni-hologram-spigot-common</artifactId>
+    <artifactId>uni-hologram-spigot-bundle</artifactId>
     <version>VERSION</version>
 </dependency>
 ```
