@@ -34,6 +34,13 @@ Add dependencies for default hologram providers
     <version>VERSION</version>
 </dependency>
 
+<!-- Fancy Holograms -->
+<dependency>
+    <groupId>me.hsgamer</groupId>
+    <artifactId>uni-hologram-spigot-fancyholograms</artifactId>
+    <version>VERSION</version>
+</dependency>
+
 <!-- Vanilla -->
 <dependency>
     <groupId>me.hsgamer</groupId>
@@ -75,6 +82,7 @@ softdepend:
   - DecentHolograms
   - HolographicDisplays
   - CMI
+  - FancyHolograms
 ```
 
 ## Plugin
