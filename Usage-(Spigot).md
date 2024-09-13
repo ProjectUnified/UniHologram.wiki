@@ -56,7 +56,7 @@ Now you can use the prepared picker to get yourself a hologram provider
 HologramProvider<Location> provider = new SpigotHologramProviderPicker(this).pick();
 ```
 
-### Do-it-yourself Picker
+## Do-it-yourself Picker
 
 In case you want only some providers but not all providers, you can make yourself a picker and let it choose the provider for you.
 
