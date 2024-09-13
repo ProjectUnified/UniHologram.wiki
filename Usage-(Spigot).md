@@ -1,16 +1,76 @@
-# Add as a dependency
+# Get the provider
 
-## Shade
+There are several ways to get yourself a hologram provider
+
+## Plugin
+
+Add the `plugin` as a `provided` dependency
 
 ```xml
 <dependency>
-    <groupId>me.hsgamer</groupId>
-    <artifactId>uni-hologram-spigot-bundle</artifactId>
+    <groupId>io.github.projectunified</groupId>
+    <artifactId>uni-hologram-spigot-plugin</artifactId>
+    <version>VERSION</version>
+    <scope>provided</scope>
+</dependency>
+```
+
+Add the plugin to the `depend` list of your `plugin.yml`
+
+```yaml
+depend:
+  - UniHologram
+```
+
+Now you can get the provider within the plugin
+
+```java
+HologramProvider<Location> provider = JavaPlugin.getPlugin(UniHologramPlugin.class).getProvider();
+```
+
+## Built-in Picker
+
+Add the `picker` dependency
+
+```xml
+<dependency>
+    <groupId>io.github.projectunified</groupId>
+    <artifactId>uni-hologram-spigot-picker</artifactId>
     <version>VERSION</version>
 </dependency>
 ```
 
-Add dependencies for default hologram providers
+Add the required plugins to the `softdepend` list of your **plugin.yml**
+
+```yaml
+softdepend:
+  - DecentHolograms
+  - HolographicDisplays
+  - CMI
+  - FancyHolograms
+```
+
+Now you can use the prepared picker to get yourself a hologram provider
+
+```xml
+HologramProvider<Location> provider = new SpigotHologramProviderPicker(this).pick();
+```
+
+### Do-it-yourself Picker
+
+In case you want only some providers but not all providers, you can make yourself a picker and let it choose the provider for you.
+
+Add the `picker` dependency
+
+```xml
+<dependency>
+    <groupId>io.github.projectunified</groupId>
+    <artifactId>uni-hologram-picker</artifactId>
+    <version>VERSION</version>
+</dependency>
+```
+
+Add dependencies of the providers
 
 ```xml
 <!-- Holographic Displays -->
@@ -47,19 +107,45 @@ Add dependencies for default hologram providers
     <artifactId>uni-hologram-spigot-vanilla</artifactId>
     <version>VERSION</version>
 </dependency>
+
+<!-- Check the project files for more providers -->
 ```
 
-It's _recommended_ to **relocate** the package when shading to your plugin
+Add the required plugins to the `softdepend` list of your **plugin.yml**
+
+```yaml
+softdepend:
+  - DecentHolograms
+  - HolographicDisplays
+  - CMI
+  - FancyHolograms
+```
+
+Now, you can create a picker, add the providers and then let it pick an appropriate one
+
+```java
+HologramProvider<Location> provider = new HologramProviderPicker<Plugin, Location>(plugin)
+                                          .add(CMIHologramProvider::isAvailable, CMIHologramProvider::new)
+                                          .add(DHHologramProvider::isAvailable, DHHologramProvider::new)
+                                          .add(FHHologramProvider::isAvailable, FHHologramProvider::new)
+                                          .add(HDHologramProvider::isAvailable, HDHologramProvider::new)
+                                          .add(() -> true, VanillaHologramProvider::new)
+                                          .pick();
+```
+
+## Shade
+
+When you shade the library to your plugin, it's _recommended_ to **relocate** the package so that it doesn't cause conflict with other plugins
 
 ```xml
 <plugin>
     <groupId>org.apache.maven.plugins</groupId>
     <artifactId>maven-shade-plugin</artifactId>
-    <version>3.2.4</version>
+    <version>3.6.0</version>
     <configuration>
         <relocations>
             <relocation>
-                <pattern>me.hsgamer.unihologram</pattern>
+                <pattern>io.github.projectunified.unihologram</pattern>
                 <shadedPattern>YOUR_PACKAGE.unihologram</shadedPattern>
             </relocation>
         </relocations>
@@ -75,45 +161,7 @@ It's _recommended_ to **relocate** the package when shading to your plugin
 </plugin>
 ```
 
-Make sure to add these lines to your **plugin.yml**
-
-```yaml
-softdepend:
-  - DecentHolograms
-  - HolographicDisplays
-  - CMI
-  - FancyHolograms
-```
-
-## Plugin
-
-```xml
-<dependency>
-    <groupId>me.hsgamer</groupId>
-    <artifactId>uni-hologram-spigot-plugin</artifactId>
-    <version>VERSION</version>
-    <scope>provided</scope>
-</dependency>
-```
-
-Make sure to add these lines to your **plugin.yml**
-
-```yaml
-depend:
-  - UniHologram
-```
-
 # Basic Usage
-
-```java
-// Create a hologram provider
-SpigotHologramProvider provider = new SpigotHologramProvider();
-```
-
-```java
-// Get the provider from the UniHologram plugin
-SpigotHologramProvider provider = JavaPlugin.getPlugin(UniHologramPlugin.class).getProvider();
-```
 
 ```java
 // Create & Initialize the hologram
