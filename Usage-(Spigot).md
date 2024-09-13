@@ -52,7 +52,7 @@ softdepend:
 
 Now you can use the prepared picker to get yourself a hologram provider
 
-```xml
+```java
 HologramProvider<Location> provider = new SpigotHologramProviderPicker(this).pick();
 ```
 
